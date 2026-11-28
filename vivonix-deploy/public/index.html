@@ -204,24 +204,26 @@ footer .logo-txt small{color:#94a3b8}
 .icon-tile svg{width:23px;height:23px}
 .card:hover .icon-tile{background:var(--grad);color:#fff;border-color:transparent;transform:scale(1.06) rotate(-4deg);box-shadow:0 10px 20px -6px rgba(11,37,69,.6)}
 
-/* ─── SERVICES ─── */
-.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
-.svc-card{padding:1.9rem;text-align:left;display:flex;flex-direction:column;gap:.9rem;cursor:pointer;width:100%;font:inherit}
-.svc-num{position:absolute;top:1.5rem;right:1.6rem;font-family:var(--display);font-weight:700;font-size:.85rem;color:var(--line);transition:color var(--t)}
-.card:hover .svc-num{color:var(--brand-soft2)}
-.svc-name{font-size:1.1rem;margin-top:.35rem}
-.svc-desc{color:var(--muted);font-size:.93rem;line-height:1.65;flex:1}
-.svc-link{font-size:.87rem;font-weight:600;color:var(--brand);display:inline-flex;align-items:center;gap:.35rem;transition:gap var(--t)}
-.svc-card:hover .svc-link{gap:.65rem}
-.svc-card.cta{grid-column:span 2;justify-content:center;color:#fff;border:none;overflow:hidden;
-  background:radial-gradient(600px circle at 100% 0%,rgba(20,184,166,.45),transparent 50%),linear-gradient(135deg,var(--c-primary),var(--c-primary) 50%,var(--c-primary))}
-.svc-card.cta::after{opacity:.6;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000);mask-image:linear-gradient(90deg,transparent,#000)}
-.svc-card.cta::before{display:none}
-.svc-card.cta .svc-name{color:#fff;font-size:1.55rem}
-.svc-card.cta .svc-desc{color:rgba(255,255,255,.82);flex:0;max-width:46ch}
-.svc-card.cta .svc-link{color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:.55rem 1rem;border-radius:10px;width:fit-content}
-.svc-card.cta:hover{box-shadow:0 28px 60px -18px rgba(11,37,69,.7)}
+/* ─── SERVICES: split layout, grouped list (no card grid) ─── */
+.svc-layout{display:grid;grid-template-columns:1fr;gap:var(--sp-7)}
+@media(min-width:960px){
+  .svc-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:var(--sp-8)}
+  .svc-intro{position:sticky;top:calc(68px + var(--sp-6));align-self:start}
+}
+.svc-intro .h2{margin-bottom:var(--sp-4)}
+.svc-intro .lead{font-size:var(--fs-base);margin-bottom:var(--sp-5)}
+.svc-help{border-left:3px solid var(--c-accent);padding:var(--sp-1) 0 var(--sp-1) var(--sp-4);font-size:var(--fs-sm);color:var(--c-ink-2);margin-bottom:var(--sp-5)}
+.svc-group + .svc-group{margin-top:var(--sp-7)}
+.svc-group h3{font-family:var(--font-body);font-size:var(--fs-xs);font-weight:var(--fw-semi);letter-spacing:var(--ls-label);text-transform:uppercase;
+  color:var(--c-ink-2);padding-bottom:var(--sp-3);border-bottom:2px solid var(--c-primary)}
+.svc-row{display:grid;grid-template-columns:1fr auto;column-gap:var(--sp-5);row-gap:var(--sp-1);align-items:center;width:100%;text-align:left;
+  padding:var(--sp-4) var(--sp-3);border-bottom:1px solid var(--c-line);background:none;font:inherit;color:inherit;cursor:pointer;transition:background var(--t)}
+.svc-row:hover{background:var(--c-surface)}
+.svc-row b{font-family:var(--font-head);font-size:var(--fs-md);font-weight:var(--fw-bold);color:var(--c-primary);line-height:var(--lh-snug)}
+.svc-row > span{grid-column:1;font-size:var(--fs-sm);color:var(--c-ink-2);line-height:var(--lh-snug);max-width:62ch}
+.svc-row i{grid-column:2;grid-row:1 / span 2;font-style:normal;font-size:var(--fs-sm);font-weight:var(--fw-semi);color:var(--c-accent-ink);white-space:nowrap}
+.svc-row:hover i{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:560px){.svc-row{grid-template-columns:1fr}.svc-row i{display:none}}
 
 /* service modal */
 .svc-modal{position:fixed;inset:0;z-index:650;background:rgba(10,13,28,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
@@ -241,7 +243,7 @@ footer .logo-txt small{color:#94a3b8}
 .svc-dlg #svcBody > p{color:var(--muted);margin-bottom:.5rem;font-size:1.02rem}
 .svc-dlg h4{font-size:.76rem;text-transform:uppercase;letter-spacing:.14em;color:var(--brand);margin:2rem 0 .95rem;font-family:var(--font-body);font-weight:600}
 .chal{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
-.chal div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:1.05rem;border-top:3px solid #fca5a5}
+.chal div{background:var(--c-surface-2);border:1px solid var(--c-line);border-radius:var(--r-sm);padding:var(--sp-4);border-top:3px solid var(--c-accent)}
 .chal b{display:block;font-size:.93rem;margin-bottom:.3rem}
 .chal span{font-size:.85rem;color:var(--muted);line-height:1.5}
 .steps{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;counter-reset:s}
@@ -251,7 +253,7 @@ footer .logo-txt small{color:#94a3b8}
 .steps b{display:block;font-size:.93rem}
 .steps span{font-size:.85rem;color:var(--muted);line-height:1.5}
 .uses{display:flex;flex-wrap:wrap;gap:.5rem}
-.uses span{padding:.5rem 1rem;border-radius:99px;background:var(--brand-soft);border:1px solid var(--brand-soft2);color:var(--brand-dk);font-size:.86rem;font-weight:500}
+.uses span{padding:var(--sp-1) var(--sp-3);border-radius:var(--r-sm);background:var(--c-accent-soft);color:var(--c-accent-ink);font-size:var(--fs-sm);font-weight:var(--fw-medium)}
 .svc-dlg .btn{margin-top:2.25rem}
 
 /* ─── PRODUCTS ─── */
@@ -330,7 +332,7 @@ footer .logo-txt small{color:#94a3b8}
 
 /* ─── STATS BAND (dark) ─── */
 .stats-band{position:relative;overflow:hidden;isolation:isolate;margin-top:4rem;border-radius:28px;padding:clamp(2.5rem,5vw,3.75rem) clamp(1.5rem,4vw,3rem);
-  background:var(--dark);color:#fff;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;text-align:center;box-shadow:0 30px 60px -24px rgba(10,13,28,.6)}
+  background:var(--dark);color:#fff;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;text-align:center;box-shadow:0 30px 60px -24px rgba(10,13,28,.6)}
 .stats-band::before{content:'';position:absolute;inset:0;z-index:-1;
   background:radial-gradient(500px circle at 15% 0%,rgba(11,37,69,.45),transparent 60%),radial-gradient(500px circle at 90% 100%,rgba(20,184,166,.3),transparent 60%)}
 .stats-band::after{content:'';position:absolute;inset:0;z-index:-1;opacity:.5;
@@ -437,8 +439,7 @@ footer .logo .b{color:var(--c-line-strong)}
 @media(max-width:1024px){
   .nav-links,.nav-cta{display:none}
   .mobile-toggle{display:inline-flex}
-  .svc-grid,.prod-grid{grid-template-columns:1fr 1fr}
-  .svc-card.cta{grid-column:span 1}
+  .prod-grid{grid-template-columns:1fr 1fr}
   .why-grid,.ind-grid{grid-template-columns:1fr 1fr}
   .proc-grid{grid-template-columns:1fr 1fr}
   .proc-grid::before{display:none}
@@ -446,8 +447,7 @@ footer .logo .b{color:var(--c-line-strong)}
   .foot-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:680px){
-  .svc-grid,.prod-grid,.why-grid,.proc-grid,.ind-grid{grid-template-columns:1fr}
-  .svc-card.cta{grid-column:auto}
+  .prod-grid,.why-grid,.proc-grid,.ind-grid{grid-template-columns:1fr}
   .stats-band{grid-template-columns:1fr 1fr;row-gap:2rem}
   .stat:nth-child(3)::before{display:none}
   .chal,.steps{grid-template-columns:1fr}
@@ -676,8 +676,8 @@ nav,nav.up{padding:0;background:var(--c-surface);border-bottom:1px solid var(--c
 .card:hover .icon-tile{background:var(--c-primary-soft);color:var(--c-primary);transform:none;box-shadow:none}
 
 /* dark bands: flat navy, no glow blobs or grid textures */
-.stats-band,.cta-band,.contact-side,.svc-card.cta{background:var(--c-primary);border-radius:var(--r-md);box-shadow:none}
-.stats-band::before,.stats-band::after,.cta-band::after,.contact-side::before,.contact-side::after,.svc-card.cta::after,
+.stats-band,.cta-band,.contact-side{background:var(--c-primary);border-radius:var(--r-md);box-shadow:none}
+.stats-band::before,.stats-band::after,.cta-band::after,.contact-side::before,.contact-side::after,
 footer::before,footer::after,.about-media::before{display:none}
 .stat + .stat::before{background:rgba(255,255,255,.18)}
 .stat b{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--c-on-dark)}
@@ -807,12 +807,16 @@ footer{background:var(--c-primary);color:var(--c-on-dark-2)}
 <!-- ─── SERVICES ─── -->
 <section class="sec alt" id="services">
   <div class="container">
-    <div class="sec-head rev">
-      <span class="eyebrow">Our Services</span>
-      <h2 class="h2">Everything you need to <span class="grad-text">run smarter.</span></h2>
-      <p class="lead">From AI agents to cloud ERP — tap any service to see the problems it solves, how we deliver it, and where it fits.</p>
+    <div class="svc-layout">
+      <div class="svc-intro rev">
+        <span class="eyebrow">Services</span>
+        <h2 class="h2">What we can set up for you.</h2>
+        <p class="lead">Thirteen services in four groups. Open any one to see the problems it fixes, how we deliver it and where it is used.</p>
+        <p class="svc-help">Not sure which one fits? Tell us the problem and we will suggest where to start.</p>
+        <a href="https://wa.me/919079649289" target="_blank" rel="noopener" class="btn btn-ghost">Ask on WhatsApp</a>
+      </div>
+      <div class="svc-list" id="svcGrid"></div>
     </div>
-    <div class="svc-grid" id="svcGrid"></div>
   </div>
 </section>
 
@@ -919,7 +923,6 @@ footer{background:var(--c-primary);color:var(--c-on-dark-2)}
       <div class="stat"><b data-count="10" data-suffix="+">10+</b><span>Years building</span></div>
       <div class="stat"><b data-count="30" data-suffix="+">30+</b><span>Projects delivered</span></div>
       <div class="stat"><b data-count="3">3</b><span>Live products</span></div>
-      <div class="stat"><b data-count="48" data-suffix="h">48h</b><span>Average go-live</span></div>
     </div>
   </div>
 </section>
@@ -949,7 +952,7 @@ footer{background:var(--c-primary);color:var(--c-on-dark-2)}
       <h2 class="h2">We've got <span class="grad-text">answers.</span></h2>
     </div>
     <div class="faq rev">
-      <details><summary>How long does a typical project take?</summary><p>Ready products like Workflo go live in about 48 hours. Custom dashboards and automations usually take 1–3 weeks; full web or mobile apps 4–10 weeks depending on scope.</p></details>
+      <details><summary>How long does a typical project take?</summary><p>Custom dashboards and automations usually take 1–3 weeks; full web or mobile apps 4–10 weeks depending on scope.</p></details>
       <details><summary>Do you work with small businesses?</summary><p>Yes. Most of our clients are growing Indian businesses. We start small — often with one dashboard or automation — and scale as you see results.</p></details>
       <details><summary>Can you connect our existing tools?</summary><p>Yes. We integrate CRMs, accounting software, Google Sheets, WhatsApp, e-commerce platforms and databases so data flows automatically between them.</p></details>
       <details><summary>Is our data safe with you?</summary><p>We follow strict access controls, encryption and confidentiality. Your data stays yours, and we're happy to sign an NDA.</p></details>
@@ -1159,72 +1162,71 @@ const mq = document.getElementById('marquee');
 mq.innerHTML += mq.innerHTML;
 
 /* ─── SERVICES DATA ─── */
-const I = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const SERVICES = [
-  { name:'Business Process Automation', icon:I('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),
-    desc:'Automate repetitive approvals, data entry and workflows so your team focuses on real work.',
+  { name:'Business Process Automation', group:'work',
+    desc:'Approvals, data entry and repeat tasks moved out of paper and Excel into a system that tracks every step.',
     chal:[['Time-consuming tasks','Hours lost to manual data entry and repetitive approvals.'],['High error rates','Manual data transfers lead to costly mistakes and rework.'],['Lack of visibility','No clear view of process status and bottlenecks.']],
     steps:[['Discovery & Audit','Map existing processes to uncover friction points.'],['Design','Outline an automated workflow for your tools.'],['Implementation','Build and connect the automations.'],['Optimisation','Monitor and refine for continuous improvement.']],
     uses:['Invoice processing','Employee onboarding','Approval workflows'] },
-  { name:'AI Agents & Chatbots', icon:I('<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8V4M8 4h8M9 14h.01M15 14h.01"/>'),
-    desc:'Smart assistants that answer customers, qualify leads and support your team 24/7.',
+  { name:'AI Agents & Chatbots', group:'work',
+    desc:'Bots that answer common customer questions and collect lead details on your website or WhatsApp.',
     chal:[['Overwhelmed support','Agents bogged down by repetitive, simple questions.'],['Delayed responses','Long wait times off-hours and in peak seasons.'],['Lost opportunities','Leads bounce because they can’t find answers quickly.']],
     steps:[['Bot strategy','Define the agent’s persona and goals.'],['Knowledge training','Feed it your FAQs, documents and history.'],['Deployment','Launch on website, WhatsApp and internal tools.'],['Refinement','Review conversations to keep improving accuracy.']],
     uses:['E-commerce support','B2B lead generation','Internal helpdesk'] },
-  { name:'Data Management', icon:I('<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/>'),
-    desc:'Clean, centralised and secure data — pipelines, models and governance done right.',
+  { name:'Data Management', group:'data',
+    desc:'One clean copy of your business data: duplicates removed, backups set up, access controlled.',
     chal:[['Data silos','Information trapped in disconnected software.'],['Inaccurate records','Duplicates and outdated files cause bad decisions.'],['Security risks','No central governance over sensitive data.']],
     steps:[['Data audit','Evaluate sources, quality and storage.'],['Schema design','Scalable data models for fast queries.'],['Pipeline build','Automated ETL from every source.'],['Security config','Access controls and encryption.']],
     uses:['Multi-platform sync','Historical archiving','Single source of truth'] },
-  { name:'MIS Systems (Google Sheets)', icon:I('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>'),
-    desc:'Powerful, automated Google Sheets systems — CRMs, trackers and reports without costly SaaS.',
+  { name:'MIS Systems (Google Sheets)', group:'data',
+    desc:'Google Sheets systems for CRM, stock and daily MIS, with scripts that fill and update them for you.',
     chal:[['Spreadsheet chaos','Overwritten data, broken formulas and version mess.'],['High SaaS costs','Paying for software teams barely use.'],['Manual reporting','Hours of copy-pasting every month.']],
     steps:[['Requirements','Understand KPIs and data flows.'],['Structural design','An intuitive, relational sheet architecture.'],['Scripting logic','Apps Script automations and triggers.'],['Handover & training','Deliver and train your team.']],
     uses:['Sales CRM tracker','Inventory management','Daily MIS reports'] },
-  { name:'Intranet / Google Sites', icon:I('<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>'),
-    desc:'A clean internal portal for policies, documents, updates and team resources.',
+  { name:'Intranet / Google Sites', group:'build',
+    desc:'One internal site for policies, documents, forms and team notices.',
     chal:[['Lost documents','Time wasted searching chaotic shared drives.'],['Poor communication','Updates buried in email and chat.'],['Access issues','Scattered permissions are hard to manage.']],
     steps:[['Content audit','Review and organise internal documents.'],['UI/UX layout','Design a clean, intuitive portal.'],['Development','Build the site and embed drives and calendars.'],['Launch','Deploy with granular access controls.']],
     uses:['Employee handbook','Marketing asset hub','Team announcements'] },
-  { name:'Looker Studio Dashboards', icon:I('<path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/>'),
-    desc:'Live, visual dashboards that pull your sales, ads and operations data into one view.',
+  { name:'Looker Studio Dashboards', group:'data',
+    desc:'Live dashboards for sales, ads and operations, built on the data you already have.',
     chal:[['Data overload','Raw numbers with no context.'],['Delayed reporting','Weekly reports take days to compile.'],['Fragmented metrics','Ads, sales and web data live in different systems.']],
-    steps:[['KPI definition','Agree on the metrics that matter.'],['Data connections','Link databases, ad platforms and CRMs.'],['Visualisation','Charts, scorecards and filters that read clearly.'],['Review & polish','Refine based on your feedback.']],
+    steps:[['KPI definition','Agree on the metrics that matter.'],['Data connections','Link databases, ad platforms and CRMs.'],['Build','Charts, scorecards and filters on one page.'],['Review & polish','Refine based on your feedback.']],
     uses:['Executive overview','Marketing ROI','Sales performance'] },
-  { name:'Professional Websites', icon:I('<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>'),
-    desc:'Fast, modern, mobile-first websites that look great and turn visitors into customers.',
+  { name:'Professional Websites', group:'build',
+    desc:'Fast, mobile-friendly company websites with a clear way for buyers to contact you.',
     chal:[['Low conversion','Traffic arrives but leaves without engaging.'],['Poor performance','Slow pages hurt users and SEO.'],['Outdated design','Layouts that break on mobile.']],
     steps:[['Brand discovery','Understand your market and identity.'],['Prototyping','Wireframes and high-fidelity mockups.'],['Development','Clean, optimised, scalable code.'],['Launch & SEO','Go live and get indexed.']],
     uses:['Corporate identity','Service portfolios','Landing pages'] },
-  { name:'Scalable Web Apps', icon:I('<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>'),
-    desc:'Custom SaaS products, client portals and internal tools built to grow with you.',
+  { name:'Scalable Web Apps', group:'build',
+    desc:'Custom portals and internal tools built around your process, with logins and user roles.',
     chal:[['Rigid software','Off-the-shelf tools force you to change your process.'],['Scaling bottlenecks','Systems slow down under heavy use.'],['Complex access needs','Multi-tier roles and permissions.']],
     steps:[['Scoping','Deep dive into logic, users and features.'],['Architecture','Database schemas and secure APIs.'],['Agile sprints','Iterative builds with regular demos.'],['DevOps & deployment','CI/CD for safe, reliable updates.']],
     uses:['Custom SaaS product','Client portals','Internal ERP tools'] },
-  { name:'Mobile Applications', icon:I('<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>'),
-    desc:'Android and iOS apps for customers and field teams — smooth, fast and reliable.',
+  { name:'Mobile Applications', group:'build',
+    desc:'Android and iOS apps for your customers and field staff.',
     chal:[['Limited reach','Missing the mobile-first customer.'],['Disjointed experience','Mobile sites lack app-like smoothness.'],['Disconnected teams','Field staff can’t log data on the go.']],
     steps:[['UX wireframing','Map screens and gesture flows.'],['Development','Build the app and connect the backend.'],['Beta testing','Test across devices and OS versions.'],['Store submission','Publish to Play Store and App Store.']],
     uses:['Consumer e-commerce','Field service tools','Booking apps'] },
-  { name:'ERP Systems on AWS', icon:I('<path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9z"/>'),
-    desc:'Move your ERP to secure, scalable AWS cloud — accessible anywhere, no server headaches.',
+  { name:'ERP Systems on AWS', group:'connect',
+    desc:'Move your ERP from an office server to AWS so branches and remote staff can reach it securely.',
     chal:[['On-site liabilities','Physical servers are costly and fragile.'],['Rigid scaling','Seasonal spikes need expensive hardware.'],['Localised access','Remote staff can’t reach core systems securely.']],
     steps:[['Infrastructure audit','Assess server loads and dependencies.'],['Cloud architecture','Design a secure AWS VPC.'],['Migration','Move ERP data with minimal downtime.'],['Hardening','IAM, encryption and monitoring.']],
     uses:['Legacy modernisation','High-volume logistics','Multi-branch access'] },
-  { name:'API & System Integrations', icon:I('<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>'),
-    desc:'Connect your CRM, accounting, e-commerce and other tools so data flows automatically.',
+  { name:'API & System Integrations', group:'connect',
+    desc:'Connect Tally, CRM, e-commerce and payment tools so data moves between them without re-typing.',
     chal:[['Disconnected tools','Platforms work in isolation.'],['Manual data entry','Staff copy data between systems by hand.'],['Sync errors','Dropped or duplicate records.']],
     steps:[['Systems mapping','Document data structures of every platform.'],['Logic design','Define how, when and where data moves.'],['Middleware build','A secure hub for auth and routing.'],['Stress testing','Ensure it holds under heavy loads.']],
     uses:['CRM to accounting','E-commerce to fulfilment','Payment gateway sync'] },
-  { name:'WhatsApp Automation', icon:I('<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l1.9-5.7A8.4 8.4 0 1 1 21 11.5z"/>'),
-    desc:'Official WhatsApp API, chatbots, broadcasts and alerts — reach customers where they are.',
+  { name:'WhatsApp Automation', group:'work',
+    desc:'Official WhatsApp Business API: order alerts, reminders, broadcasts and chatbots.',
     chal:[['Low email open rates','Promotions ignored in crowded inboxes.'],['Support bottlenecks','Customers wait too long for basic answers.'],['Notification delays','Clients unaware of order or appointment updates.']],
     steps:[['API setup','Get verified on the official WhatsApp API.'],['Template approval','Messages that meet Meta guidelines.'],['Automation logic','Chatbots and CRM-triggered messages.'],['Launch & iterate','Run campaigns and tune responses.']],
     uses:['Order tracking','Lead nurturing','Appointment reminders'] },
-  { name:'Email & SMS Automation', icon:I('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>'),
-    desc:'Personalised email and SMS journeys that follow up, re-engage and convert automatically.',
+  { name:'Email & SMS Automation', group:'work',
+    desc:'Automatic follow-up emails and SMS for leads, orders and payments.',
     chal:[['Lost prospects','Leads go cold without timely follow-up.'],['Abandoned purchases','Carts and forms left unfinished.'],['Generic blasts','Same message to everyone hurts deliverability.']],
-    steps:[['Audience audit','Segment contacts by behaviour and intent.'],['Journey mapping','Welcome, cart-recovery and update flows.'],['Content creation','Compelling copy and responsive templates.'],['Testing & publishing','Monitor deliverability and A/B test.']],
+    steps:[['Audience audit','Segment contacts by behaviour and intent.'],['Journey mapping','Welcome, cart-recovery and update flows.'],['Content','Message copy and mobile-friendly templates.'],['Testing & publishing','Monitor deliverability and A/B test.']],
     uses:['Abandoned cart','Post-purchase nurture','Welcome series'] },
 ];
 
@@ -1232,24 +1234,23 @@ const esc2 = s => String(s).replace(/[<>&"]/g, c => ({'<':'&lt;','>':'&gt;','&':
 const grid = document.getElementById('svcGrid');
 const sel = document.getElementById('svcSelect');
 const footSvc = document.getElementById('footSvc');
+const SVC_GROUPS = [
+  ['work','Automate daily work'],
+  ['data','Reports and data'],
+  ['connect','Connect your systems'],
+  ['build','Websites, apps and portals'],
+];
+SVC_GROUPS.forEach(([key, title]) => {
+  const rows = SERVICES.map((s, i) => [s, i]).filter(([s]) => s.group === key).map(([s, i]) => `
+    <button type="button" class="svc-row" data-i="${i}" aria-haspopup="dialog">
+      <b>${s.name}</b><span>${s.desc}</span><i>Details <span aria-hidden="true">→</span></i>
+    </button>`).join('');
+  grid.insertAdjacentHTML('beforeend', `<div class="svc-group rev"><h3>${title}</h3>${rows}</div>`);
+});
 SERVICES.forEach((s, i) => {
-  grid.insertAdjacentHTML('beforeend', `
-    <button class="svc-card card rev" data-i="${i}">
-      <span class="svc-num">${String(i + 1).padStart(2, '0')}</span>
-      <span class="icon-tile">${s.icon}</span>
-      <h3 class="svc-name">${s.name}</h3>
-      <p class="svc-desc">${s.desc}</p>
-      <span class="svc-link">Learn more <span aria-hidden="true">→</span></span>
-    </button>`);
   sel.insertAdjacentHTML('beforeend', `<option>${esc2(s.name)}</option>`);
   if (i < 6) footSvc.insertAdjacentHTML('beforeend', `<li><a href="#services" data-i="${i}">${s.name}</a></li>`);
 });
-grid.insertAdjacentHTML('beforeend', `
-  <a href="#contact" class="svc-card card cta rev">
-    <h3 class="svc-name">Need something custom?</h3>
-    <p class="svc-desc">Tell us your problem — we'll design the right mix of automation, data and software for it.</p>
-    <span class="svc-link">Talk to our team →</span>
-  </a>`);
 
 // Service detail modal
 const modal = document.getElementById('svcModal');
@@ -1257,7 +1258,6 @@ let lastFocus = null;
 const openSvc = i => {
   const s = SERVICES[i];
   document.getElementById('svcBody').innerHTML = `
-    <span class="icon-tile">${s.icon}</span>
     <h3 id="svcTitle">${s.name}</h3>
     <p>${s.desc}</p>
     <h4>The challenges you face</h4>
@@ -1279,7 +1279,7 @@ const closeSvc = () => {
   document.body.style.overflow = '';
   lastFocus?.focus?.({preventScroll: true});
 };
-grid.addEventListener('click', e => { const c = e.target.closest('.svc-card[data-i]'); if (c) openSvc(+c.dataset.i); });
+grid.addEventListener('click', e => { const c = e.target.closest('.svc-row[data-i]'); if (c) openSvc(+c.dataset.i); });
 footSvc.addEventListener('click', e => { const a = e.target.closest('a'); if (a) { e.preventDefault(); openSvc(+a.dataset.i); } });
 document.getElementById('svcClose').addEventListener('click', closeSvc);
 modal.addEventListener('click', e => { if (e.target === modal) closeSvc(); });
@@ -1324,7 +1324,7 @@ const countUp = el => {
 };
 
 // Reveal on scroll — staggered within each grid
-document.querySelectorAll('.svc-grid,.prod-grid,.ind-grid,.why-grid,.proc-grid').forEach(g =>
+document.querySelectorAll('.svc-list,.prod-grid,.ind-grid,.why-grid,.proc-grid').forEach(g =>
   [...g.children].forEach((el, i) => el.style.setProperty('--d', (i % 4) * 0.07 + 's')));
 const io = new IntersectionObserver((entries) => {
   entries.forEach(e => {
