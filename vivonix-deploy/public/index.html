@@ -299,6 +299,47 @@ footer .logo-txt small{color:#94a3b8}
 /* ─── PRODUCTS ─── */
 .prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
 .prod-card{padding:2rem;display:flex;flex-direction:column;gap:1rem;overflow:hidden}
+.prod-shot{margin:-2rem -2rem .35rem;aspect-ratio:16/10;position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+  background:linear-gradient(160deg,#eef0ff,#f7f8fc 60%);padding:1.4rem 1.4rem 0;display:flex;align-items:flex-end}
+.prod-card:nth-child(2) .prod-shot{background:linear-gradient(160deg,#fff1e6,#fdf2f8 60%)}
+.prod-card:nth-child(3) .prod-shot{background:linear-gradient(160deg,#e6fbf3,#ecfeff 60%)}
+.shot-win{width:100%;height:100%;border-radius:10px 10px 0 0;background:#fff;overflow:hidden;
+  box-shadow:0 -2px 0 rgba(255,255,255,.6),0 18px 40px -12px rgba(16,24,40,.25);border:1px solid rgba(16,24,40,.06);border-bottom:0;
+  transform:translateY(6px);transition:transform .6s var(--ease)}
+.prod-card:hover .shot-win{transform:translateY(0) scale(1.02)}
+.shot-bar{display:flex;align-items:center;gap:4px;padding:6px 8px;background:#f5f6fa;border-bottom:1px solid var(--line-soft)}
+.shot-bar i{width:6px;height:6px;border-radius:50%;background:#d6d9e3}
+.shot-win img{width:100%;height:calc(100% - 19px);object-fit:cover;object-position:top left}
+/* Workflo mini UI */
+.mini{display:grid;grid-template-columns:30px 1fr;height:calc(100% - 19px);font-size:9px;color:var(--ink2)}
+.mini-side{background:#0f1229;display:flex;flex-direction:column;align-items:center;gap:6px;padding:7px 0}
+.mini-side b{width:16px;height:16px;border-radius:5px;background:var(--grad)}
+.mini-side i{width:14px;height:4px;border-radius:2px;background:#2b3157}
+.mini-side i.on{background:#818cf8}
+.mini-main{padding:8px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.mini-k{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.mini-k span{border:1px solid var(--line);border-radius:6px;padding:4px 5px;font-weight:700;font-size:11px;line-height:1.1}
+.mini-k small{display:block;font-size:7px;font-weight:500;color:var(--muted2)}
+.mini-k span:nth-child(1){color:#ef4444}.mini-k span:nth-child(2){color:#f59e0b}.mini-k span:nth-child(3){color:#10b981}
+.mini-row{display:flex;align-items:center;gap:6px;padding:4px 6px;border:1px solid var(--line-soft);border-radius:6px}
+.mini-row em{flex:1;font-style:normal;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-row u{text-decoration:none;font-size:7px;font-weight:700;padding:1px 5px;border-radius:99px}
+.mini-row u.p{background:#fef3c7;color:#b45309}.mini-row u.d{background:#d1fae5;color:#047857}.mini-row u.h{background:#fee2e2;color:#b91c1c}
+/* MYAPI mini UI */
+.wa{height:calc(100% - 19px);display:grid;grid-template-columns:1fr 1fr;font-size:9px}
+.wa-l{padding:8px;display:flex;flex-direction:column;gap:6px;border-right:1px solid var(--line-soft)}
+.wa-l b{font-size:10px}
+.wa-l .bar{height:6px;border-radius:99px;background:#e6e8f0;overflow:hidden}
+.wa-l .bar span{display:block;height:100%;width:86%;background:linear-gradient(90deg,#10b981,#0ea5e9);border-radius:inherit}
+.wa-l .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:8px}
+.wa-l .st{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:auto}
+.wa-l .st span{border:1px solid var(--line);border-radius:6px;padding:4px 5px;font-weight:700;font-size:11px}
+.wa-l .st small{display:block;font-size:7px;font-weight:500;color:var(--muted2)}
+.wa-r{background:#efeae2;padding:10px 8px;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.wa-r p{background:#d9fdd3;border-radius:6px 6px 0 6px;padding:5px 6px;align-self:flex-end;max-width:92%;line-height:1.35;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.wa-r p.in{background:#fff;border-radius:6px 6px 6px 0;align-self:flex-start}
+.wa-r small{display:block;text-align:right;font-size:7px;color:#53bdeb}
+
 .prod-top{display:flex;align-items:center;gap:.95rem}
 .prod-mark{width:52px;height:52px;border-radius:15px;color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.2rem;
   box-shadow:0 10px 20px -8px rgba(79,70,229,.6),inset 0 1px 0 rgba(255,255,255,.3);background:var(--grad)}
@@ -787,19 +828,42 @@ footer .logo .b{color:#a5b4fc}
     </div>
     <div class="prod-grid">
       <a href="#contact" class="prod-card card rev">
+        <div class="prod-shot" aria-hidden="true"><div class="shot-win"><div class="shot-bar"><i></i><i></i><i></i></div>
+          <div class="mini"><div class="mini-side"><b></b><i class="on"></i><i></i><i></i><i></i><i></i></div>
+            <div class="mini-main">
+              <div class="mini-k"><span><small>Pending</small>12</span><span><small>Revised</small>4</span><span><small>Completed</small>86</span></div>
+              <div class="mini-row"><em>Purchase approval — PO #4821</em><u class="p">Pending</u></div>
+              <div class="mini-row"><em>Monthly MIS — Accounts</em><u class="d">Done</u></div>
+              <div class="mini-row"><em>Leave request — Rohan</em><u class="h">Urgent</u></div>
+              <div class="mini-row"><em>Vendor checklist — Plant 2</em><u class="d">Done</u></div>
+            </div></div></div></div>
         <div class="prod-top"><span class="prod-mark">W</span><div><h3 class="prod-name">Workflo</h3><span class="prod-status">Live</span></div></div>
         <p class="prod-desc">An e-Mini ERP for ops teams — tasks, approvals, leave, chat, MIS and FMS in one dashboard. Live in 48 hours.</p>
         <div class="prod-foot"><span class="prod-tag">Operations · ERP</span><span class="prod-link">Book a demo →</span></div>
       </a>
       <a href="https://vivah-virid-nine.vercel.app" target="_blank" rel="noopener" class="prod-card card rev">
+        <div class="prod-shot"><div class="shot-win"><div class="shot-bar"><i></i><i></i><i></i></div>
+          <img src="img/vivah.png" alt="Vivah CRM website" loading="lazy" width="1280" height="800"></div></div>
         <div class="prod-top"><span class="prod-mark">V</span><div><h3 class="prod-name">Vivah CRM</h3><span class="prod-status">Live</span></div></div>
         <p class="prod-desc">Wedding planner CRM — run 10+ weddings at once with per-event WhatsApp, bulk RSVPs and vendor payments.</p>
         <div class="prod-foot"><span class="prod-tag">Events · CRM</span><span class="prod-link">Visit live site →</span></div>
       </a>
-      <a href="https://myapi-production-9888.up.railway.app" target="_blank" rel="noopener" class="prod-card card rev">
+      <a href="#contact" class="prod-card card rev">
+        <div class="prod-shot" aria-hidden="true"><div class="shot-win"><div class="shot-bar"><i></i><i></i><i></i></div>
+          <div class="wa">
+            <div class="wa-l"><b>Diwali Offer Campaign</b>
+              <div class="meta"><span>Sending…</span><span>4,312 / 5,000</span></div>
+              <div class="bar"><span></span></div>
+              <div class="st"><span><small>Delivered</small>4,208</span><span><small>Read</small>3,671</span></div>
+            </div>
+            <div class="wa-r">
+              <p>Hi Priya 👋 Flat 20% off this Diwali on all orders. Reply YES to claim.<small>✓✓</small></p>
+              <p class="in">YES 🎉</p>
+            </div>
+          </div></div></div>
         <div class="prod-top"><span class="prod-mark">M</span><div><h3 class="prod-name">MYAPI</h3><span class="prod-status">Live</span></div></div>
         <p class="prod-desc">Bulk WhatsApp engine — send thousands of personalised messages in one click, with no template hassle.</p>
-        <div class="prod-foot"><span class="prod-tag">Messaging · API</span><span class="prod-link">Visit live site →</span></div>
+        <div class="prod-foot"><span class="prod-tag">Messaging · API</span><span class="prod-link">Request access →</span></div>
       </a>
     </div>
   </div>
