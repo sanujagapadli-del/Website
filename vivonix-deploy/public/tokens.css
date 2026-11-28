@@ -1,0 +1,90 @@
+/* ==========================================================================
+   VIVONIX design tokens
+   The single source of truth for colour, type, spacing, radius and shadow.
+   Every other style on the site reads from these variables.
+   Rules: one primary (navy), one accent (teal), neutrals. Flat, no gradients.
+   ========================================================================== */
+:root{
+  /* ── Colour: brand ───────────────────────────────────────────── */
+  --c-primary:      #0B2545;  /* brand navy: headings, primary buttons, dark bands */
+  --c-primary-dk:   #071A33;  /* hover / pressed state for navy */
+  --c-primary-soft: #E7ECF3;  /* navy tint: subtle fills, selected states */
+
+  --c-accent:       #14B8A6;  /* brand teal: rules, markers, fills behind navy text */
+  --c-accent-ink:   #0F766E;  /* teal for TEXT/links on light bg (5.4:1 on white) */
+  --c-accent-soft:  #E6F6F4;  /* teal tint: highlight rows, tags */
+  /* Contrast note: #14B8A6 is only 2.5:1 on white, so never use it for text
+     on light backgrounds. White text on teal also fails, so put navy text on teal. */
+
+  /* ── Colour: neutrals ────────────────────────────────────────── */
+  --c-ink:          #16202E;  /* body text */
+  --c-ink-2:        #364152;  /* secondary text */
+  --c-muted:        #5A6576;  /* captions, helper text (5.9:1 on white) */
+  --c-line:         #DDE2E8;  /* borders, dividers */
+  --c-line-strong:  #B9C2CE;  /* input borders, hover borders */
+  --c-surface:      #FFFFFF;  /* page background */
+  --c-surface-2:    #F6F4EF;  /* warm off-white for alternate bands */
+  --c-on-dark:      #FFFFFF;  /* text on navy */
+  --c-on-dark-2:    #B8C4D4;  /* secondary text on navy (7.6:1 on navy) */
+
+  /* ── Colour: status (functional only, not decoration) ───────── */
+  --c-success:      #15803D;
+  --c-danger:       #B91C1C;
+  --c-whatsapp:     #25D366;  /* WhatsApp button only (navy text on it: 8.7:1) */
+  --c-whatsapp-dk:  #1FB959;  /* WhatsApp button hover */
+
+  /* ── Typography ──────────────────────────────────────────────── */
+  /* Both families include Devanagari, so Hindi text renders in the same style. */
+  --font-head: 'Martel', 'Noto Serif Devanagari', Georgia, serif;
+  --font-body: 'Mukta', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --fs-xs:   .8125rem;                       /* 13px  labels, legal */
+  --fs-sm:   .9375rem;                       /* 15px  captions, small UI */
+  --fs-base: 1.0625rem;                      /* 17px  body (Mukta sets small) */
+  --fs-md:   1.25rem;                        /* 20px  lead text, card titles */
+  --fs-lg:   1.5rem;                         /* 24px  h3 */
+  --fs-xl:   clamp(1.75rem, 3.2vw, 2.25rem); /* h2 */
+  --fs-2xl:  clamp(2.1rem, 4.6vw, 3.1rem);   /* h1 */
+
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semi:    600;
+  --fw-bold:    700;
+  --fw-heavy:   800;
+
+  --lh-tight: 1.2;
+  --lh-snug:  1.4;
+  --lh-body:  1.65;
+
+  --ls-label: .08em;                         /* uppercase labels only */
+
+  /* ── Spacing (4px base) ──────────────────────────────────────── */
+  --sp-1: .25rem;   /*  4 */
+  --sp-2: .5rem;    /*  8 */
+  --sp-3: .75rem;   /* 12 */
+  --sp-4: 1rem;     /* 16 */
+  --sp-5: 1.5rem;   /* 24 */
+  --sp-6: 2rem;     /* 32 */
+  --sp-7: 3rem;     /* 48 */
+  --sp-8: 4rem;     /* 64 */
+  --sp-9: 6rem;     /* 96 */
+  --sec-y: clamp(3.5rem, 8vw, 6rem);         /* vertical padding of a section */
+  --container: 1200px;
+  --gutter: clamp(1rem, 4vw, 2rem);
+
+  /* ── Radius: sharp, consistent ───────────────────────────────── */
+  --r-sm: 4px;      /* buttons, inputs, tags */
+  --r-md: 6px;      /* panels, images, cards where unavoidable */
+  --r-round: 50%;   /* avatars / dots only */
+
+  /* ── Shadows: minimal ────────────────────────────────────────── */
+  --sh-1: 0 1px 2px rgba(11, 37, 69, .08);
+  --sh-2: 0 6px 18px -6px rgba(11, 37, 69, .18);   /* dropdowns, modals, chat */
+
+  /* ── Motion: functional only ─────────────────────────────────── */
+  --dur: 150ms;
+  --ease: cubic-bezier(.2, .7, .3, 1);
+
+  /* ── Focus ───────────────────────────────────────────────────── */
+  --focus-ring: 2px solid var(--c-accent-ink);
+}
