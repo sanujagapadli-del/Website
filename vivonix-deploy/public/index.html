@@ -131,76 +131,32 @@ footer .logo-txt small{color:#94a3b8}
 .mobile-menu .btn{margin-top:.85rem;width:100%;border-bottom:none}
 
 /* ─── HERO ─── */
-#hero{padding:10rem 0 6rem;position:relative;overflow:hidden;isolation:isolate}
-#hero::before{content:'';position:absolute;inset:0;z-index:-2;
-  background-image:radial-gradient(circle,rgba(11,37,69,.16) 1px,transparent 1.2px);background-size:26px 26px;
-  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%)}
-.orb{position:absolute;border-radius:50%;filter:blur(70px);z-index:-1;pointer-events:none;opacity:.55;animation:drift 18s ease-in-out infinite alternate}
-.orb.o1{width:520px;height:520px;background:var(--c-line-strong);top:-180px;right:-120px}
-.orb.o2{width:420px;height:420px;background:var(--c-line-strong);bottom:-160px;left:-140px;animation-delay:-6s}
-.orb.o3{width:300px;height:300px;background:var(--c-line-strong);top:30%;left:45%;opacity:.3;animation-delay:-12s}
-@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(40px,30px) scale(1.12)}}
-.hero-grid{display:grid;grid-template-columns:1fr;gap:4rem;align-items:center}
-@media(min-width:1000px){.hero-grid{grid-template-columns:1.08fr 1fr}}
-.hero-h1{font-size:clamp(2.4rem,5.2vw,3.9rem);font-weight:800;margin-bottom:1.4rem;line-height:1.06;letter-spacing:-.035em}
-.hero-sub{font-size:clamp(1.02rem,1.3vw,1.18rem);color:var(--muted);max-width:52ch;margin-bottom:2.2rem;line-height:1.75}
-.hero-acts{display:flex;gap:.85rem;flex-wrap:wrap;margin-bottom:2.5rem}
-.hero-points{display:flex;gap:.6rem 1.4rem;flex-wrap:wrap}
-.hero-points span{display:inline-flex;align-items:center;gap:.5rem;font-size:.9rem;font-weight:500;color:var(--ink3)}
-.hero-points span::before{content:'';width:20px;height:20px;border-radius:50%;flex-shrink:0;
-  background:var(--brand-soft) center/11px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f46e5' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
+#hero{padding:calc(68px + var(--sp-8)) 0 0;background:var(--c-surface-2);border-bottom:1px solid var(--c-line)}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:var(--sp-7);align-items:center;padding-bottom:var(--sp-8)}
+@media(min-width:960px){.hero-grid{grid-template-columns:1fr 1.05fr;gap:var(--sp-8)}}
+.hero-copy .eyebrow{margin-bottom:var(--sp-4)}
+.hero-h1{font-size:var(--fs-2xl);font-weight:var(--fw-heavy);line-height:1.12;margin-bottom:var(--sp-5);max-width:16ch}
+.hero-sub{font-size:var(--fs-md);color:var(--c-ink-2);line-height:var(--lh-body);max-width:46ch;margin-bottom:var(--sp-6)}
+.hero-acts{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin-bottom:var(--sp-6)}
+.hero-acts .btn-wa svg{width:20px;height:20px}
+.btn-wa:hover svg{transform:none}
+.hero-points{list-style:none;display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5);font-size:var(--fs-sm);color:var(--c-ink-2)}
+.hero-points li{display:flex;align-items:center;gap:var(--sp-2)}
+.hero-points li::before{content:'';width:14px;height:2px;background:var(--c-accent);flex-shrink:0}
+.hero-shot{margin:0}
+.hero-shot img{width:100%;height:auto;border:1px solid var(--c-line);border-radius:var(--r-md);box-shadow:var(--sh-2)}
+.hero-shot figcaption{margin-top:var(--sp-3);font-size:var(--fs-sm);color:var(--c-muted)}
+.hero-proof{border-top:1px solid var(--c-line);background:var(--c-surface)}
+.hero-proof .container{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-5);padding-top:var(--sp-4);padding-bottom:var(--sp-4);font-size:var(--fs-sm);color:var(--c-muted)}
+.hero-proof a{font-weight:var(--fw-semi);color:var(--c-primary);border-bottom:1px solid var(--c-accent)}
+.hero-proof a:hover{color:var(--c-accent-ink)}
+@media(max-width:680px){#hero{padding-top:calc(68px + var(--sp-6))}.hero-h1{max-width:none}.hero-acts .btn{width:100%}}
 
-.hero-vis{position:relative}
-.hero-vis::before{content:'';position:absolute;inset:8% 6% -4%;background:var(--grad);filter:blur(60px);opacity:.35;border-radius:40px;z-index:-1}
-.frame{border-radius:20px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);padding:10px;
-  box-shadow:0 40px 80px -24px rgba(11,37,69,.35),0 0 0 1px rgba(11,37,69,.06);backdrop-filter:blur(10px);
-  transform:perspective(1400px) rotateY(-6deg) rotateX(3deg);transition:transform .8s var(--ease)}
-.hero-vis:hover .frame{transform:perspective(1400px) rotateY(0) rotateX(0)}
-.frame-bar{display:flex;align-items:center;gap:6px;padding:4px 6px 10px}
-.frame-bar i{width:10px;height:10px;border-radius:50%;background:#e4e6ee}
-.frame-bar i:nth-child(1){background:#ff6058}.frame-bar i:nth-child(2){background:#ffbd2e}.frame-bar i:nth-child(3){background:#28c941}
-.frame-bar span{margin-left:auto;font-size:.7rem;color:var(--muted2);background:var(--bg2);padding:.2rem .7rem;border-radius:6px}
-.dash{display:grid;grid-template-columns:52px 1fr;border-radius:12px;overflow:hidden;background:#f7f8fc;border:1px solid var(--line);font-size:12px;color:var(--ink2)}
-.dash-side{background:#0f1229;display:flex;flex-direction:column;align-items:center;gap:.55rem;padding:.8rem 0}
-.dash-side .lm{width:28px;height:28px;border-radius:8px;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:800;font-size:.8rem;margin-bottom:.5rem}
-.dash-side i{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#7c82a8}
-.dash-side i.on{background:rgba(11,37,69,.22);color:var(--c-line-strong)}
-.dash-side svg{width:15px;height:15px}
-.dash-main{padding:.95rem;display:flex;flex-direction:column;gap:.7rem;min-width:0}
-.dash-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
-.dash-top small{display:block;font-size:.66rem;color:var(--muted2);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
-.dash-top b{font-family:var(--display);font-size:.98rem;color:var(--ink)}
-.dash-live{display:inline-flex;align-items:center;gap:.35rem;font-size:.68rem;font-weight:600;color:#047857;background:#ecfdf5;padding:.22rem .6rem;border-radius:99px}
-.dash-live::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
-.dash-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem}
-.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.6rem .7rem;min-width:0}
-.kpi small{display:block;font-size:.64rem;color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kpi b{display:block;font-family:var(--display);font-size:1.15rem;color:var(--ink);line-height:1.25}
-.kpi em{font-style:normal;font-size:.62rem;font-weight:600;color:#059669}
-.dash-row{display:grid;grid-template-columns:1.35fr 1fr;gap:.55rem}
-.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.65rem .7rem;min-width:0}
-.panel-h{display:flex;justify-content:space-between;align-items:center;font-size:.7rem;font-weight:600;color:var(--ink2);margin-bottom:.45rem}
-.panel-h span{font-size:.6rem;font-weight:500;color:var(--muted2)}
-.panel svg.chart{width:100%;height:96px;display:block}
-.auto{display:flex;align-items:center;gap:.5rem;padding:.42rem 0;border-top:1px solid var(--line-soft)}
-.panel-h + .auto{border-top:0}
-.auto .d{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;flex-shrink:0;background:var(--brand-soft);color:var(--brand)}
-.auto .d svg{width:12px;height:12px}
-.auto p{flex:1;min-width:0;font-size:.68rem;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.auto p small{display:block;font-weight:400;color:var(--muted2);font-size:.6rem}
-.tog{width:24px;height:14px;border-radius:99px;background:var(--brand);position:relative;flex-shrink:0}
-.tog::after{content:'';position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:#fff}
-.float-card{position:absolute;background:rgba(255,255,255,.88);backdrop-filter:blur(14px) saturate(180%);-webkit-backdrop-filter:blur(14px) saturate(180%);
-  border:1px solid rgba(255,255,255,.9);border-radius:16px;padding:.8rem 1rem;
-  display:flex;align-items:center;gap:.75rem;box-shadow:0 18px 40px -12px rgba(16,24,40,.25);font-size:.86rem;font-weight:600;
-  animation:floaty 6s ease-in-out infinite}
-.float-card small{display:block;font-size:.73rem;color:var(--muted);font-weight:400}
-.float-card .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--grad);color:#fff;box-shadow:0 6px 14px -4px rgba(11,37,69,.6)}
-.float-card .ic svg{width:18px;height:18px}
-.float-card.a{left:-2rem;bottom:-1.6rem}
-.float-card.b{right:-1.25rem;top:-1rem;animation-delay:-3s}
-.float-card.b .ic{background:linear-gradient(135deg,var(--c-accent),var(--c-accent));box-shadow:0 6px 14px -4px rgba(16,185,129,.6)}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+/* Image slot: clearly marked placeholder until a real photo/screenshot is supplied */
+.img-slot{aspect-ratio:16/10;border:2px dashed var(--c-line-strong);border-radius:var(--r-md);background:var(--c-surface);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-2);text-align:center;padding:var(--sp-5);
+  color:var(--c-muted);font-size:var(--fs-sm);line-height:var(--lh-snug)}
+.img-slot b{color:var(--c-primary);font-size:var(--fs-base);letter-spacing:var(--ls-label)}
 
 /* ─── TOOLS MARQUEE ─── */
 .tools{padding:2.25rem 0 2.5rem;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);background:#fff}
@@ -488,27 +444,15 @@ footer .logo .b{color:var(--c-line-strong)}
   .proc-grid::before{display:none}
   .contact-wrap{grid-template-columns:1fr}
   .foot-grid{grid-template-columns:1fr 1fr}
-  .frame{transform:none}
 }
 @media(max-width:680px){
-  #hero{padding:8rem 0 4.5rem}
   .svc-grid,.prod-grid,.why-grid,.proc-grid,.ind-grid{grid-template-columns:1fr}
-  .dash{grid-template-columns:1fr}
-  .dash-side{display:none}
-  .dash-row{grid-template-columns:1fr}
-  .dash-row .panel:last-child{display:none}
   .svc-card.cta{grid-column:auto}
   .stats-band{grid-template-columns:1fr 1fr;row-gap:2rem}
   .stat:nth-child(3)::before{display:none}
   .chal,.steps{grid-template-columns:1fr}
   .form{grid-template-columns:1fr}
-  .hero-acts .btn{flex:1}
-  .float-card{font-size:.78rem;padding:.6rem .75rem}
-  .float-card .ic{width:32px;height:32px}
-  .float-card.a{left:-.25rem;bottom:-1.5rem}
-  .float-card.b{right:-.25rem;top:-1.5rem}
   .about-badge{right:.75rem}
-  .orb.o1{width:340px;height:340px}
 }
 @media(max-width:480px){.foot-grid{grid-template-columns:1fr}}
 
@@ -734,7 +678,7 @@ nav,nav.up{padding:0;background:var(--c-surface);border-bottom:1px solid var(--c
 /* dark bands: flat navy, no glow blobs or grid textures */
 .stats-band,.cta-band,.contact-side,.svc-card.cta{background:var(--c-primary);border-radius:var(--r-md);box-shadow:none}
 .stats-band::before,.stats-band::after,.cta-band::after,.contact-side::before,.contact-side::after,.svc-card.cta::after,
-footer::before,footer::after,.about-media::before,.hero-vis::before{display:none}
+footer::before,footer::after,.about-media::before{display:none}
 .stat + .stat::before{background:rgba(255,255,255,.18)}
 .stat b{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--c-on-dark)}
 .stat span{color:var(--c-on-dark-2)}
@@ -758,7 +702,7 @@ footer{background:var(--c-primary);color:var(--c-on-dark-2)}
 .about-img{border-radius:var(--r-md);box-shadow:none}
 
 /* motion: no floating, drifting or blur-in. Simple fade only. */
-.orb,.float-card,.about-badge{animation:none}
+.about-badge{animation:none}
 .rev{transform:none;filter:none;transition:opacity .4s var(--ease);transition-delay:var(--d,0s)}
 .rev.in{filter:none}
 </style>
@@ -798,68 +742,32 @@ footer{background:var(--c-primary);color:var(--c-on-dark-2)}
 
 <!-- ─── HERO ─── -->
 <section id="hero">
-  <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
   <div class="container hero-grid">
-    <div>
-      <h1 class="hero-h1 rev" style="--d:.08s">Transform your business with <span class="grad-text">AI&#8209;driven automation.</span></h1>
-      <p class="hero-sub rev" style="--d:.16s">We build AI agents, dashboards, automations and custom software that turn messy data and manual work into clear, fast decisions.</p>
-      <div class="hero-acts rev" style="--d:.24s">
-        <a href="#contact" class="btn btn-brand btn-lg">Get Started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a href="#services" class="btn btn-ghost btn-lg">Explore Services</a>
+    <div class="hero-copy">
+      <p class="eyebrow rev">Business Automation &amp; Control Systems</p>
+      <h1 class="hero-h1 rev" style="--d:.05s">Software that runs your daily operations.</h1>
+      <p class="hero-sub rev" style="--d:.1s">Task and approval systems, MIS reports, Tally sync and WhatsApp automation for Indian businesses. We build them around the way your team already works.</p>
+      <div class="hero-acts rev" style="--d:.15s">
+        <a href="https://wa.me/919079649289" target="_blank" rel="noopener" class="btn btn-wa btn-lg"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg> Chat on WhatsApp</a>
+        <a href="#services" class="btn btn-ghost btn-lg">See our services</a>
       </div>
-      <div class="hero-points rev" style="--d:.32s">
-        <span>Free consultation</span><span>Go-live in 48 hours</span><span>NDA on request</span>
-      </div>
+      <ul class="hero-points rev" style="--d:.2s">
+        <li>Free 30-minute call</li><li>NDA on request</li><li>Training and support after launch</li>
+      </ul>
     </div>
-    <div class="hero-vis rev" style="--d:.2s">
-      <div class="frame">
-        <div class="frame-bar"><i></i><i></i><i></i><span>app.vivonix.in</span></div>
-        <div class="dash" aria-hidden="true">
-          <aside class="dash-side">
-            <span class="lm">V</span>
-            <i class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></i>
-            <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></i>
-            <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></i>
-            <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></i>
-            <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></i>
-          </aside>
-          <div class="dash-main">
-            <div class="dash-top"><div><small>Control Center</small><b>Operations Overview</b></div><span class="dash-live">Live</span></div>
-            <div class="dash-kpis">
-              <div class="kpi"><small>Tasks automated</small><b>1,284</b><em>▲ 18%</em></div>
-              <div class="kpi"><small>On-time rate</small><b>96.4%</b><em>▲ 4.2%</em></div>
-              <div class="kpi"><small>Hours saved</small><b>312</b><em>▲ 22%</em></div>
-            </div>
-            <div class="dash-row">
-              <div class="panel">
-                <div class="panel-h">Weekly throughput<span>Last 7 days</span></div>
-                <svg class="chart" viewBox="0 0 240 96" preserveAspectRatio="none">
-                  <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6366f1" stop-opacity=".35"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></linearGradient></defs>
-                  <g stroke="#eef0f6" stroke-width="1"><line x1="0" y1="24" x2="240" y2="24"/><line x1="0" y1="48" x2="240" y2="48"/><line x1="0" y1="72" x2="240" y2="72"/></g>
-                  <g fill="#e0e4ff"><rect x="8" y="62" width="16" height="34" rx="3"/><rect x="42" y="50" width="16" height="46" rx="3"/><rect x="76" y="56" width="16" height="40" rx="3"/><rect x="110" y="38" width="16" height="58" rx="3"/><rect x="144" y="44" width="16" height="52" rx="3"/><rect x="178" y="26" width="16" height="70" rx="3"/><rect x="212" y="32" width="16" height="64" rx="3"/></g>
-                  <path d="M0 70 L34 62 L68 66 L102 48 L136 52 L170 32 L204 38 L240 18 L240 96 L0 96Z" fill="url(#ga)"/>
-                  <path d="M0 70 L34 62 L68 66 L102 48 L136 52 L170 32 L204 38 L240 18" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-                </svg>
-              </div>
-              <div class="panel">
-                <div class="panel-h">Automations<span>3 active</span></div>
-                <div class="auto"><span class="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><p>Invoice sync<small>Tally → Sheets</small></p><span class="tog"></span></div>
-                <div class="auto"><span class="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l1.9-5.7A8.4 8.4 0 1 1 21 11.5z"/></svg></span><p>Order alerts<small>via WhatsApp</small></p><span class="tog"></span></div>
-                <div class="auto"><span class="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></span><p>MIS report<small>Daily · 6 PM</small></p><span class="tog"></span></div>
-              </div>
-            </div>
-          </div>
-        </div>
+    <figure class="hero-shot rev" style="--d:.1s">
+      <!-- IMAGE SLOT. When the screenshot is ready, replace the .img-slot div with:
+           <img src="img/workflo-dashboard.webp" alt="Workflo dashboard showing pending, revised and completed tasks" width="1600" height="1000" fetchpriority="high">
+           Spec: real Workflo screenshot, 1600x1000 px, client names and data blurred, WebP under 200 KB. -->
+      <div class="img-slot" role="img" aria-label="Placeholder: Workflo dashboard screenshot">
+        <b>[IMAGE NEEDED]</b>
+        <span>Workflo dashboard screenshot<br>1600 × 1000 px · real screen, client data blurred</span>
       </div>
-      <div class="float-card a">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-5"/></svg></span>
-        <span>Approval automated<small>PO #4821 · just now</small></span>
-      </div>
-      <div class="float-card b">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m22 4-10 10-3-3"/></svg></span>
-        <span>80% less manual work<small>With automation</small></span>
-      </div>
-    </div>
+      <figcaption>Workflo, our task and approval system.</figcaption>
+    </figure>
+  </div>
+  <div class="hero-proof">
+    <div class="container"><span>Our own products, running live:</span><a href="#products">Workflo</a><a href="#products">Vivah CRM</a><a href="#products">MYAPI</a></div>
   </div>
 </section>
 
